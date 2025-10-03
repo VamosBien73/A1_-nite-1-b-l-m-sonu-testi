@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İspanyolca Temel Seviye Testi - VaBien Akademi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f4c75 0%, #3282b8 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ffe76e, #ffa95c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .timer-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .timer-display {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffe76e;
+        }
+
+        .timer-box.warning {
+            animation: pulse 1s infinite;
+            background: rgba(255, 71, 87, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3282b8, #ffe76e);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .info-box {
+            background: rgba(50, 130, 184, 0.2);
+            border-left: 4px solid #3282b8;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #3282b8 0%, #0f4c75 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 30px 0 20px 0;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(50, 130, 184, 0.3);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(45deg, #0f4c75, #3282b8);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 15px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover:not(.correct):not(.incorrect):not(.disabled) {
+            background: rgba(50, 130, 184, 0.3);
+            border-color: #3282b8;
+            transform: translateX(5px);
+        }
+
+        .option.correct {
+            background: rgba(46, 213, 115, 0.3);
+            border-color: #2ed573;
+            animation: correctAnim 0.5s ease;
+        }
+
+        .option.incorrect {
+            background: rgba(255, 71, 87, 0.3);
+            border-color: #ff4757;
+            animation: shake 0.5s ease;
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        @keyframes correctAnim {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .explanation {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255, 231, 110, 0.1);
+            border-left: 4px solid #ffe76e;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .explanation-title {
+            color: #ffe76e;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .results {
+            display: none;
+            background: linear-gradient(135deg, #0f4c75 0%, #3282b8 100%);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .score-display {
+            font-size: 72px;
+            font-weight: bold;
+            margin: 20px 0;
+            background: linear-gradient(45deg, #ffe76e, #ffa95c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ffe76e;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #3282b8, #0f4c75);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(50, 130, 184, 0.5);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #ffe76e, #ffa95c);
+            color: #1a1a2e;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 231, 110, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 24px;
+            }
+
+            .timer-display {
+                font-size: 20px;
+            }
+
+            .score-display {
+                font-size: 48px;
+            }
+
+            .question-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🎓 VaBien Akademi</div>
+            <h1>İspanyolca Temel Seviye Testi</h1>
+            <div class="timer-box" id="timerBox">
+                <div>
+                    <div style="font-size: 14px; opacity: 0.8;">Kalan Süre</div>
+                    <div class="timer-display" id="timer">45:00</div>
+                </div>
+                <div>
+                    <div style="font-size: 14px; opacity: 0.8;">İlerleme</div>
+                    <div style="font-size: 18px; font-weight: bold;">
+                        <span id="answered">0</span> / 25
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div id="testArea">
+            <div class="info-box">
+                <h3>📚 Test Hakkında</h3>
+                <p>Bu test 25 sorudan oluşmaktadır. Toplam süre 45 dakikadır. Her soruyu dikkatlice okuyun ve en uygun şıkkı seçin. Yanlış cevaplarda doğru cevap ve açıklaması gösterilecektir.</p>
+            </div>
+
+            <div class="section-title">📝 Bölüm 1: Alfabe ve Selamlaşmalar</div>
+            
+            <div id="questions"></div>
+        </div>
+
+        <div class="results" id="results">
+            <h2>🎉 Test Tamamlandı!</h2>
+            <div class="score-display" id="scoreDisplay">0%</div>
+            <div id="resultMessage"></div>
+            
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-value" id="correctCount">0</div>
+                    <div class="stat-label">Doğru Cevap</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="incorrectCount">0</div>
+                    <div class="stat-label">Yanlış Cevap</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="totalScore">0</div>
+                    <div class="stat-label">Toplam Puan</div>
+                </div>
+            </div>
+
+            <div>
+                <button class="btn btn-primary" onclick="reviewAnswers()">Cevapları İncele</button>
+                <button class="btn btn-secondary" onclick="restartTest()">Yeni Test Başlat</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                question: "İspanyolca'da öğleden sonra kullanılan selamlaşma ifadesi hangisidir?",
+                options: ["Buenos días", "Buenas tardes", "Buenas noches", "¡Hasta luego!"],
+                correct: 1,
+                explanation: "Buenas tardes, öğleden sonra (yaklaşık 12:00 - 20:00 arası) kullanılan selamlaşma ifadesidir. Buenos días sabahları, buenas noches ise akşamları kullanılır."
+            },
+            {
+                id: 2,
+                question: "Aşağıdaki harflerden hangisi İspanyolca alfabede bulunur ancak İngilizce alfabede yoktur?",
+                options: ["K", "Ñ", "W", "Y"],
+                correct: 1,
+                explanation: "Ñ (eñe) harfi İspanyolca alfabeye özgü bir harftir. Örneğin: español, mañana, niño gibi kelimelerde kullanılır."
+            },
+            {
+                id: 3,
+                question: "'¡Adiós!' kelimesinin anlamı nedir?",
+                options: ["Merhaba", "Güle güle / Hoşça kal", "İyi geceler", "Nasılsın?"],
+                correct: 1,
+                explanation: "¡Adiós! İspanyolca'da 'güle güle' veya 'hoşça kal' anlamına gelir ve ayrılırken kullanılan bir ifadedir."
+            },
+            {
+                id: 4,
+                question: "'Hola, ¿qué tal?' ifadesinin Türkçe karşılığı nedir?",
+                options: ["İyi akşamlar, nasılsın?", "Merhaba, nasılsın?", "Günaydın, nerelisin?", "Hoşça kal, görüşürüz"],
+                correct: 1,
+                explanation: "'¡Hola!' merhaba, '¿qué tal?' ise nasılsın/ne haber anlamına gelir. Günlük sohbetlerde sıkça kullanılan samimi bir selamlaşma ifadesidir."
+            },
+            {
+                id: 5,
+                question: "İspanyolca 'J' harfi nasıl okunur?",
+                options: ["ce", "jota", "ge", "i"],
+                correct: 1,
+                explanation: "İspanyolca alfabede 'J' harfi 'jota' olarak okunur. Örneğin: Juan, José, jardín."
+            },
+            {
+                id: 6,
+                question: "'¿Cómo te llamas?' sorusunun cevabı hangi yapıyla verilir?",
+                options: ["Tengo 25 años", "Me llamo Daniel", "Soy de Turquía", "Trabajo en una oficina"],
+                correct: 1,
+                explanation: "'¿Cómo te llamas?' (Adın ne?) sorusuna 'Me llamo + isim' yapısıyla cevap verilir. Örnek: Me llamo María."
+            },
+            {
+                id: 7,
+                question: "'¿Cuántos años tienes?' sorusunun Türkçe karşılığı nedir?",
+                options: ["Adın ne?", "Kaç yaşındasın?", "Nerelisin?", "Ne iş yapıyorsun?"],
+                correct: 1,
+                explanation: "'¿Cuántos años tienes?' yaş soran bir sorudur. Cevabı: 'Tengo + sayı + años' şeklindedir. Örnek: Tengo 23 años."
+            },
+            {
+                id: 8,
+                question: "Yaş bildirmek için kullanılan fiil hangisidir?",
+                options: ["Ser", "Estar", "Tener", "Hacer"],
+                correct: 2,
+                explanation: "İspanyolca'da yaş bildirmek için 'tener' (sahip olmak) fiili kullanılır. Örnek: Tengo 30 años (30 yaşındayım)."
+            },
+            {
+                id: 9,
+                question: "'¿De dónde eres?' sorusuna verilen cevap hangisidir?",
+                options: ["Tengo 25 años", "Me llamo Pedro", "Soy de España", "Soy profesor"],
+                correct: 2,
+                explanation: "'¿De dónde eres?' (Nerelisin?) sorusuna 'Soy de + yer' yapısıyla cevap verilir. 'Ser' fiili menşe ve milliyet bildirmek için kullanılır."
+            },
+            {
+                id: 10,
+                question: "'¿Eres francesa?' sorusunda 'eres' fiili hangi özneye aittir?",
+                options: ["yo (ben)", "tú (sen)", "él/ella (o)", "nosotros (biz)"],
+                correct: 1,
+                explanation: "'Eres', 'ser' fiilinin tú (sen) şahsı için çekimidir. Örnek: Tú eres francesa (Sen Fransızsın)."
+            },
+            {
+                id: 11,
+                question: "'¿A qué te dedicas?' sorusu neyi sorar?",
+                options: ["Yaşını", "Mesleğini", "Adresini", "Hobilerini"],
+                correct: 1,
+                explanation: "'¿A qué te dedicas?' veya '¿En qué trabajas?' meslek soran sorulardır. Cevap: 'Soy + meslek' veya 'Trabajo de/en + meslek' şeklindedir."
+            },
+            {
+                id: 12,
+                question: "'Trabajo en un banco' cümlesinin anlamı nedir?",
+                options: ["Bankada çalışıyorum", "Bankacıyım", "Bankaya gidiyorum", "Banka hesabım var"],
+                correct: 0,
+                explanation: "'Trabajo en + yer' bir yerde çalışmak anlamına gelir. 'Trabajo de + meslek' ise bir meslek olarak çalışmak anlamındadır."
+            },
+            {
+                id: 13,
+                question: "'Soy alemán' ifadesinde '-án' eki neyi gösterir?",
+                options: ["Mesleki durum", "Erkek milliyeti", "Yaş grubu", "Eğitim seviyesi"],
+                correct: 1,
+                explanation: "Milliyet belirten sıfatlarda cinsiyet uyumu vardır: alemán (erkek), alemana (kadın). Aynı şekilde: francés/francesa, inglés/inglesa."
+            },
+            {
+                id: 14,
+                question: "'Italiano' kelimesinin dişil formu hangisidir?",
+                options: ["Italiane", "Italiana", "Italiono", "Italiena"],
+                correct: 1,
+                explanation: "-o ile biten milliyetlerin dişil formu -a ile biter: italiano → italiana, brasileño → brasileña."
+            },
+            {
+                id: 15,
+                question: "Aşağıdaki milliyet isimlerinden hangisi erkek ve kadın için aynı şekilde kullanılır?",
+                options: ["español / española", "belga / belga", "francés / francesa", "alemán / alemana"],
+                correct: 1,
+                explanation: "'Belga', 'marroquí', 'estadounidense' gibi milliyet isimleri hem erkek hem kadın için aynıdır."
+            },
+            {
+                id: 16,
+                question: "'Inglés' kelimesinin dişil formu nedir?",
+                options: ["Inglese", "Inglesa", "Inglessa", "Ingla"],
+                correct: 1,
+                explanation: "-és ile biten milliyetlerin dişil formu -esa olur: inglés → inglesa, francés → francesa."
+            },
+            {
+                id: 17,
+                question: "'Periodista' kelimesi için doğru ifade hangisidir?",
+                options: ["Sadece erkekler için kullanılır", "Sadece kadınlar için kullanılır", "Her iki cinsiyet için aynıdır", "Dişil formu 'periodisto'dur"],
+                correct: 2,
+                explanation: "-ista ile biten meslekler her iki cinsiyet için aynıdır: el periodista / la periodista, el deportista / la deportista."
+            },
+            {
+                id: 18,
+                question: "'Secretario' kelimesinin dişil formu nedir?",
+                options: ["Secretaria", "Secretarie", "Secretara", "Secretaría"],
+                correct: 0,
+                explanation: "-o ile biten mesleklerin dişil formu -a ile biter: secretario → secretaria, cocinero → cocinera."
+            },
+            {
+                id: 19,
+                question: "'Profesor' kelimesinin kadın formu hangisidir?",
+                options: ["Profesora", "Profesa", "Profesore", "Professora"],
+                correct: 0,
+                explanation: "Ünsüzle biten meslekler dişil formda -a eki alır: profesor → profesora, doctor → doctora."
+            },
+            {
+                id: 20,
+                question: "'Estudiante' kelimesi için doğru açıklama hangisidir?",
+                options: ["Erkek öğrenci anlamına gelir", "Kadın öğrenci anlamına gelir", "Her iki cinsiyet için aynıdır", "Sadece üniversite öğrencileri için kullanılır"],
+                correct: 2,
+                explanation: "-nte ile biten kelimeler her iki cinsiyet için aynıdır: el estudiante / la estudiante, el cantante / la cantante."
+            },
+            {
+                id: 21,
+                question: "'Cocinero' mesleğinin anlamı nedir?",
+                options: ["Garson", "Aşçı", "Berber", "Temizlikçi"],
+                correct: 1,
+                explanation: "'Cocinero' aşçı anlamına gelir. 'Cocinar' fiili yemek pişirmek demektir. Kadın formu: cocinera."
+            },
+            {
+                id: 22,
+                question: "İspanyolca'da 'ser' fiilinin 'yo' (ben) şahsı çekimi nedir?",
+                options: ["eres", "soy", "es", "somos"],
+                correct: 1,
+                explanation: "'Soy', 'ser' fiilinin 'yo' (ben) şahsı çekimidir. Meslek, milliyet ve kalıcı özellikler için 'ser' fiili kullanılır."
+            },
+            {
+                id: 23,
+                question: "'Tengo 23 años' cümlesindeki 'tengo' hangi fiilden gelir?",
+                options: ["Ser", "Estar", "Tener", "Hacer"],
+                correct: 2,
+                explanation: "'Tengo', 'tener' (sahip olmak) fiilinin birinci tekil şahıs çekimidir. Yaş belirtmek için kullanılır."
+            },
+            {
+                id: 24,
+                question: "İspanyolca'da sayılar söylenirken 'diecisiete' kaçtır?",
+                options: ["16", "17", "18", "19"],
+                correct: 1,
+                explanation: "'Diecisiete' 17 sayısıdır. 16'dan 29'a kadar sayılar tek kelime olarak yazılır: dieciséis, diecisiete, dieciocho..."
+            },
+            {
+                id: 25,
+                question: "'¿Tienes móvil?' sorusu ne anlama gelir?",
+                options: ["Arabanız var mı?", "Cep telefonun var mı?", "Evde misin?", "Hareket ediyor musun?"],
+                correct: 1,
+                explanation: "'Móvil' İspanyolca'da cep telefonu anlamına gelir. 'Teléfono móvil' veya kısaca 'móvil' olarak kullanılır."
+            }
+        ];
+
+        let userAnswers = {};
+        let timeLeft = 45 * 60;
+        let timerInterval;
+        let testStarted = false;
+
+        function shuffle(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions');
+            container.innerHTML = '';
+
+            questions.forEach(q => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = 'q-' + q.id;
+
+                const shuffledOpts = shuffle(q.options.map((opt, idx) => ({text: opt, idx: idx})));
+
+                card.innerHTML = `
+                    <div class="question-number">Soru ${q.id}</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options" id="opts-${q.id}">
+                        ${shuffledOpts.map((o, i) => `
+                            <div class="option" data-idx="${o.idx}" onclick="selectAnswer(${q.id}, ${o.idx}, this)">
+                                ${String.fromCharCode(65 + i)}) ${o.text}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="explanation" id="exp-${q.id}">
+                        <div class="explanation-title">💡 Açıklama:</div>
+                        <div>${q.explanation}</div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        function selectAnswer(qid, selectedIdx, elem) {
+            if (!testStarted) {
+                testStarted = true;
+                startTimer();
+            }
+
+            if (userAnswers[qid] !== undefined) return;
+
+            const q = questions.find(x => x.id === qid);
+            const opts = elem.parentElement.querySelectorAll('.option');
+            
+            opts.forEach(o => o.classList.add('disabled'));
+            userAnswers[qid] = selectedIdx;
+
+            if (selectedIdx === q.correct) {
+                elem.classList.add('correct');
+            } else {
+                elem.classList.add('incorrect');
+                opts.forEach(o => {
+                    if (parseInt(o.dataset.idx) === q.correct) {
+                        o.classList.add('correct');
+                    }
+                });
+                document.getElementById('exp-' + qid).classList.add('show');
+            }
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const answered = Object.keys(userAnswers).length;
+            document.getElementById('answered').textContent = answered;
+            const progress = (answered / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+
+            if (answered === questions.length) {
+                setTimeout(showResults, 1000);
+            }
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const mins = Math.floor(timeLeft / 60);
+                const secs = timeLeft % 60;
+                document.getElementById('timer').textContent = 
+                    mins.toString().padStart(2, '0') + ':' + secs.toString().padStart(2, '0');
+
+                if (timeLeft === 300) {
+                    document.getElementById('timerBox').classList.add('warning');
+                }
+                if (timeLeft === 0) {
+                    clearInterval(timerInterval);
+                    showResults();
+                }
+            }, 1000);
+        }
+
+        function showResults() {
+            clearInterval(timerInterval);
+            
+            let correct = 0;
+            questions.forEach(q => {
+                if (userAnswers[q.id] === q.correct) correct++;
+            });
+
+            const incorrect = Object.keys(userAnswers).length - correct;
+            const percentage = Math.round((correct / questions.length) * 100);
+
+            document.getElementById('testArea').style.display = 'none';
+            document.getElementById('results').classList.add('show');
+            
+            document.getElementById('scoreDisplay').textContent = percentage + '%';
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('incorrectCount').textContent = incorrect;
+            document.getElementById('totalScore').textContent = percentage + '/100';
+
+            let msg = '';
+            if (percentage >= 90) msg = '🏆 Mükemmel! Harika bir performans!';
+            else if (percentage >= 75) msg = '🎉 Çok iyi! Başarılı bir sonuç!';
+            else if (percentage >= 60) msg = '👍 İyi! Gelişmeye devam edin!';
+            else if (percentage >= 50) msg = '📚 Fena değil, biraz daha çalışmalısınız.';
+            else msg = '💪 Daha fazla pratik yapmalısınız.';
+
+            document.getElementById('resultMessage').innerHTML = `<div style="font-size: 24px; margin: 20px 0; font-weight: bold;">${msg}</div>`;
+        }
+
+        function reviewAnswers() {
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('testArea').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function restartTest() {
+            userAnswers = {};
+            timeLeft = 45 * 60;
+            testStarted = false;
+            clearInterval(timerInterval);
+            
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('testArea').style.display = 'block';
+            document.getElementById('answered').textContent = '0';
+            document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('timer').textContent = '45:00';
+            document.getElementById('timerBox').classList.remove('warning');
+            
+            renderQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('load', function() {
+            renderQuestions();
+        });
+    </script>
+</body>
+</html>
